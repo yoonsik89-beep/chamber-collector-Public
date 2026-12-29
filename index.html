@@ -8,8 +8,8 @@
   :root {
     color-scheme: light;
     --bg: #f6f6f4; --card: #ffffff; --line: #e3e2de;
-    --ink: #161615; --ink-2: #55544f; --ink-3: #8a8983;
-    --accent: #2a78d6; --good: #1a7f4b; --warn: #b26b00; --bad: #c4302b;
+    --ink: #161615; --ink-2: #55544f; --ink-3: #6b6a64;
+    --accent: #1f6bc4; --good: #17713f; --warn: #8f5500; --bad: #c4302b;
     --good-bg: #e6f4ec; --warn-bg: #fdf1dc; --bad-bg: #fbe7e6;
   }
   @media (prefers-color-scheme: dark) {
@@ -32,10 +32,6 @@
     padding: 10px 16px; cursor: pointer; }
   button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; padding: 14px 24px; font-size: 18px; }
   button.stop { background: var(--bad); border-color: var(--bad); color: #fff; }
-  .status { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; margin-bottom: 16px; }
-  .pill { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
-  .pill .k { font-size: 12px; color: var(--ink-3); }
-  .pill .v { font-size: 16px; font-weight: 600; }
   .actbox { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; }
   .actbox .hd { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; color: var(--ink-3); margin-bottom: 6px; flex-wrap: wrap; }
   .actbar { position: relative; height: 18px; border-radius: 5px; background: repeating-linear-gradient(45deg, var(--line), var(--line) 3px, transparent 3px, transparent 6px); overflow: hidden; }
@@ -49,14 +45,6 @@
   .banner { border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 15px; }
   .banner.er { background: var(--bad-bg); } .banner.wn { background: var(--warn-bg); } .banner.ok { background: var(--good-bg); }
   .banner code { background: rgba(127,127,127,.15); padding: 1px 6px; border-radius: 6px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 20px; }
-  .sensor { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
-  .sensor .name { font-weight: 600; }
-  .sensor .id { font-size: 12px; color: var(--ink-3); word-break: break-all; }
-  .sensor .vals { display: flex; gap: 20px; margin: 8px 0 4px; }
-  .big { font-size: 34px; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-  .unit { font-size: 15px; color: var(--ink-2); font-weight: 500; margin-left: 2px; }
-  .meta { font-size: 13px; color: var(--ink-2); }
   .raw { font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--ink-3); margin-top: 6px; word-break: break-all; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
   summary { cursor: pointer; font-weight: 600; }
@@ -64,13 +52,7 @@
   input { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
   .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
   .empty { color: var(--ink-3); padding: 24px; text-align: center; background: var(--card); border: 1px dashed var(--line); border-radius: 14px; }
-  .sensor { position: relative; }
-  .sensor.missing { opacity: .55; border-style: dashed; }
-  .sensor.missing .big { color: var(--ink-3); }
   .banner ol { margin: 6px 0 0; padding-left: 20px; }
-  .sensor .edit { position: absolute; top: 10px; right: 10px; padding: 4px 10px; font-size: 16px; line-height: 1.2; color: var(--ink-2); }
-  .sensor .name { padding-right: 44px; }
-  .sensor .loc { color: var(--accent); font-weight: 600; }
   dialog { border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); padding: 18px; width: min(460px, 92vw); }
   dialog::backdrop { background: rgba(0,0,0,.4); }
   .wx { display: flex; align-items: center; gap: 6px 16px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--line);
@@ -102,46 +84,106 @@
   .toast.show { opacity: 1; transform: translateX(-50%); }
   .toast.wn { background: #7a4b00; color: #fff; } .toast.ok { background: #1a7f4b; color: #fff; }
   #btnRescan:disabled { opacity: 1; color: var(--accent); border-color: var(--accent); }
+  /* A안: 맨 위 상태 한 줄 → 자기 방 센서 목록 → 접어 둔 나머지 */
+  button, summary, select { min-height: 44px; }
+  select { width: 100%; font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+  h1 { font-size: 16px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+  .hero { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 16px; margin-bottom: 16px;
+    border-radius: 8px; background: var(--good-bg); }
+  .hero.wn { background: var(--warn-bg); } .hero.er { background: var(--bad-bg); }
+  .hero .t { font-size: 28px; font-weight: 700; line-height: 1.3; word-break: keep-all; }
+  .hero .do { font-weight: 600; margin-top: 4px; word-break: keep-all; }
+  .hero .do:empty { display: none; }
+  .hero .s { font-size: 14px; color: var(--ink-2); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .hero .row { margin: 0; }
+  .list { background: var(--card); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 16px; }
+  .list h2 { font-size: 14px; font-weight: 600; color: var(--ink-2); margin: 0; padding: 12px 16px 4px; }
+  .srow { display: grid; grid-template-columns: minmax(0, 1fr) 104px 104px 168px 44px; align-items: center; gap: 0 12px; padding: 8px 16px; min-height: 60px; }
+  .srow + .srow { border-top: 1px solid var(--line); }
+  .srow .n { font-weight: 600; overflow-wrap: anywhere; } .srow small { display: block; font-size: 14px; font-weight: 400; color: var(--ink-3); }
+  .srow .v { font-size: 28px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .srow .v span { font-size: 14px; font-weight: 400; color: var(--ink-2); margin-left: 2px; }
+  .srow .m { font-size: 14px; color: var(--ink-2); text-align: right; }
+  .srow.off { grid-template-columns: minmax(0, 1fr) auto 44px; }
+  .srow .edit { padding: 0; width: 44px; border-color: transparent; background: none; color: var(--ink-2); }
+  .srow .raw { grid-column: 1 / -1; } .raw.er { color: var(--bad); }
+  .note { font-size: 14px; color: var(--ink-3); padding: 0 16px 12px; }
+  .list .empty { border: 0; }
+  details { border-radius: 8px; padding: 0 16px; margin-bottom: 8px; }
+  details[open] { padding-bottom: 16px; }
+  summary { line-height: 44px; } summary span { font-weight: 400; color: var(--ink-2); }
+  details .wx, details .banner { border: 0; padding: 0; margin: 0; }
+  details .banner { padding: 12px; border-radius: 8px; font-size: 14px; }
+  .actbox { border-radius: 8px; padding: 12px 16px 0; margin-bottom: 8px; }
+  .actbox details, #missBox details { border: 0; padding: 0; margin: 0; }
+  #missBox[open] { padding-bottom: 0; }
+  .actbox .hd, .actlg, .actev, .sub, label, .wx .k, .wx .src { font-size: 14px; } .actax { font-size: 12px; }
+  /* 태블릿을 눕혀 두는 것이 기본: 왼쪽 센서, 오른쪽 기록·설정 */
+  @media (min-width: 1000px) and (orientation: landscape) {
+    main { max-width: 1400px; padding: 12px 16px; }
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px; align-items: start; }
+    .hero { margin-bottom: 12px; }
+    .hero .t, .srow .v { font-size: 36px; }
+    .srow { grid-template-columns: minmax(0, 1fr) 128px 128px 168px 44px; }
+    .list, .actbox { margin-bottom: 12px; }
+  }
+  @media (max-width: 640px) {
+    .srow { grid-template-columns: minmax(0, 1fr) auto auto; } .srow .n { grid-column: 1 / 3; } .srow .edit { grid-column: 3; grid-row: 1; justify-self: end; }
+    .srow .v { text-align: left; font-size: 24px; } .srow.off .n { grid-column: 1; } .srow.off { grid-template-columns: minmax(0, 1fr) auto 44px; }
+  }
   #log { font: 12px/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ink-2); max-height: 220px; overflow: auto; white-space: pre-wrap; }
 </style>
 </head>
 <body>
 <main>
-  <header>
+  <h1>챔버 온습도 수집기<span id="roomName"></span></h1>
+  <div id="banner"></div>
+
+  <section id="hero" class="hero">
     <div>
-      <h1>챔버 온습도 수집기</h1>
-      <div class="sub">Govee 센서 블루투스 신호 → Google 시트 · 이 화면을 켜 둔 채로 두세요</div>
+      <div class="t"><span id="stScan">대기</span> · <span id="stUp">전송 확인 중</span></div>
+      <div class="do" id="stDo"></div>
+      <div class="s">센서 <span id="stSensors">-</span> · 전송 대기 <span id="stQueue">0건</span> · 마지막 전송 <span id="stLast">-</span></div>
     </div>
-    <div class="row" style="margin:0">
+    <div class="row" id="heroBtns">
       <button id="btnRescan" title="블루투스 수신을 다시 시작해 주변 센서를 새로 찾습니다">센서 다시 찾기</button>
       <button id="btnScan" class="primary">수집 시작</button>
     </div>
-  </header>
+  </section>
 
-  <div id="banner"></div>
+  <div class="cols"><div>
+  <section class="list">
+    <div id="sensors"><div class="empty">수집을 시작하면 주변 Govee 센서가 여기에 나타납니다.</div></div>
+    <div id="stOther" class="note" style="display:none"></div>
+  </section>
+  <details id="missBox" style="display:none">
+    <summary id="missN"></summary>
+    <div id="missList"></div>
+    <details><summary>안 잡힐 때 확인할 것</summary><div id="missTip" class="banner wn" style="display:none"></div></details>
+  </details>
 
-  <div class="status">
-    <div class="pill"><div class="k">블루투스 수신</div><div class="v" id="stScan">대기</div></div>
-    <div class="pill"><div class="k">시트 전송</div><div class="v" id="stUp">-</div></div>
-    <div class="pill"><div class="k">전송 대기</div><div class="v" id="stQueue">0건</div></div>
-    <div class="pill"><div class="k">마지막 전송</div><div class="v" id="stLast">-</div></div>
-    <div class="pill"><div class="k">센서</div><div class="v" id="stSensors">-</div></div>
-  </div>
+  </div><div>
   <div class="actbox">
-    <div class="hd"><span><b style="color:var(--ink)">수집 일지</b> · 최근 24시간 이 태블릿이 실제로 기록했는지</span><span id="actNow"></span></div>
+    <div class="hd"><b style="color:var(--ink)">최근 24시간 수집</b></div>
     <div class="actbar" id="actBar"></div>
     <div class="actnet" id="actNet" title="보라색: 인터넷 전송 실패(기록은 태블릿에 보관 후 나중에 전송)"></div>
     <div class="actax"><span>24시간 전</span><span>12시간 전</span><span>지금</span></div>
-    <div class="actlg" id="actLg"></div>
-    <div class="actev" id="actEv"></div>
+    <details>
+      <summary>색 설명과 멈춘 이유</summary>
+      <div class="actlg" id="actLg"></div>
+      <div class="actev" id="actEv"></div>
+    </details>
   </div>
-  <div id="missTip" class="banner wn" style="display:none"></div>
-  <div id="wx" class="wx" style="display:none"></div>
-
-  <div id="sensors" class="grid"><div class="empty">수집을 시작하면 주변 Govee 센서가 여기에 나타납니다.</div></div>
+  <details>
+    <summary>바깥 날씨 <span id="wxSum"></span></summary>
+    <div id="wx" class="wx" style="display:none"></div>
+  </details>
 
   <details id="setBox">
-    <summary>설정</summary>
+    <summary>설정 · 수집 중지</summary>
+    <div class="row" id="stopSlot"></div>
+    <label for="cfgRoom">이 태블릿의 방 — 이 방 센서만 화면에 보입니다. 다른 방 센서도 잡히면 예비로 기록합니다</label>
+    <select id="cfgRoom"></select>
     <label>Apps Script 웹 앱 주소 (…/exec 로 끝나는 주소)</label>
     <input id="cfgUrl" placeholder="https://script.google.com/macros/s/……/exec" autocomplete="off">
     <label>비밀 문자열 (Apps Script의 TOKEN과 동일하게)</label>
@@ -171,6 +213,7 @@
     <summary>기록</summary>
     <div id="log"></div>
   </details>
+  </div></div>
 </main>
 
 <dialog id="dlgEdit">
@@ -273,7 +316,8 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
   const pendingIds = new Map();               // 이름을 아직 모르는 Govee 기기: device.id -> 마지막 수신 시각
   let scanStartTs = 0;
   let scan = null, wakeLock = null, showRaw = false;
-  let lastAdvTs = 0, lastUpOk = null, lastUpTs = 0, uploading = false;
+  let lastAdvTs = 0, lastUpOk = null, lastUpTs = 0, uploading = false, upErr = '';
+  const bootTs = Date.now();
 
   // ── 수집 일지: 1분 단위로 '이 태블릿이 그때 무엇을 하고 있었는지' 남긴다 ──
   // 끊긴 구간이 '기록은 있는데 아직 안 온 것'인지 '기록 자체가 없는 것'인지 대시보드에서 가려내기 위함
@@ -366,8 +410,6 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     const evs = (act.ev || []).filter(x => x[0] * 60000 >= start && x[1] !== 'S' && x[1] !== 'b').slice(-12).reverse();
     $('actEv').innerHTML = evs.length ? evs.map(x => { const d = new Date(x[0] * 60000), p = n => String(n).padStart(2, '0');
       return `<div><b>${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}</b>${EV_INFO[x[1]] || x[1]}${x[2] ? ' · ' + x[2].split('').map(c => EV_CTX[c]).filter(Boolean).join(', ') : ''}</div>`; }).join('') : '';
-    const st = actState();
-    $('actNow').innerHTML = `지금: <b style="color:${ACT_INFO[st][0]}">${ACT_INFO[st][1]}</b>`;
   }
   setInterval(actTick, 20000);
 
@@ -381,11 +423,12 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     cfg.interval = Math.max(10, Number($('cfgInterval').value) || 60);
     cfg.collector = $('cfgCollector').value.trim() || 'tablet-1';
     cfg.only = $('cfgOnly').value.trim();
+    if (rooms().length) cfg.room = $('cfgRoom').value;   // 방 목록을 받기 전이면 '모든 방'으로 굳지 않게 둔다
     cfg.saverMin = Math.max(0, Number($('cfgSaver').value) || 0);
     LS.set('gv_cfg', cfg);
     restartRecorder();
     log('설정 저장됨');
-    renderBanner();
+    renderBanner(); fillRooms(); render(); updateStatus();
     fetchMeta(); fetchWeather();
   };
   $('btnTest').onclick = () => upload(true);
@@ -504,16 +547,17 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     reviving = false;
     if (!ok) { btn.disabled = false; btn.textContent = '센서 다시 찾기'; return; }
     rescanUntil = Date.now() + RESCAN_MS;
+    const found = () => [...rescanFound].filter(mine).length;
     const tick = () => {
       const left = Math.ceil((rescanUntil - Date.now()) / 1000);
-      if (left > 0) { btn.textContent = `찾는 중… ${left}초 · ${rescanFound.size}대`; return; }
+      if (left > 0) { btn.textContent = `찾는 중… ${left}초 · ${found()}대`; return; }
       clearInterval(rescanTimer); rescanUntil = 0;
       const filt = (id) => !cfg.only || cfg.only.split(',').some(s => s.trim() && id.toLowerCase().includes(s.trim().toLowerCase()));
-      const missed = [...seen].filter(id => filt(id) && !rescanFound.has(id));
+      const missed = [...seen].filter(id => filt(id) && mine(id) && !rescanFound.has(id));
       const lab = (id) => meta.labels[id] || id;
-      const msg = `다시 찾기 완료 — 센서 ${rescanFound.size}대 수신` + (missed.length ? ` · 안 잡힌 센서 ${missed.length}대: ${missed.map(lab).join(', ')}` : ' · 아는 센서 모두 수신');
+      const msg = `다시 찾기 완료 — 센서 ${found()}대 수신` + (missed.length ? ` · 안 잡힌 센서 ${missed.length}대: ${missed.map(lab).join(', ')}` : ' · 아는 센서 모두 수신');
       log(msg); toast(msg, missed.length ? 'wn' : 'ok');
-      btn.textContent = `완료 · ${rescanFound.size}대 수신`;
+      btn.textContent = `완료 · ${found()}대 수신`;
       setTimeout(() => { btn.disabled = false; btn.textContent = '센서 다시 찾기'; }, 4000);
     };
     tick(); rescanTimer = setInterval(tick, 1000);
@@ -638,6 +682,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     if (!cfg.url || !cfg.token) { if (manual) alert('설정에서 주소와 비밀 문자열을 먼저 저장하세요.'); return; }
     if (uploading) { if (manual) alert('지금 전송 중입니다. 잠시 후 다시 눌러 주세요.'); return; }
     uploading = true;
+    let answered = false;
     const batch = queue.slice(0, BATCH);
     const body = {
       token: cfg.token,
@@ -653,6 +698,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     };
     try {
       const res = await fetch(cfg.url, { method: 'POST', body: JSON.stringify(body), signal: AbortSignal.timeout(90000) });  // text/plain → 사전요청 없음. 응답이 없으면 끊고 다시 보낸다(중복은 서버가 거름)
+      answered = true;
       const j = await res.json();
       if (!j.ok) throw new Error(j.error === 'unauthorized' ? '비밀 문자열 불일치' : (j.error || '알 수 없는 오류'));
       const sent = new Set(batch);
@@ -663,7 +709,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
       if (manual) toast('전송 성공', 'ok');
       if (queue.length >= BATCH) setTimeout(() => upload(false), 1500);   // 밀린 데이터 빠르게 비우기
     } catch (e) {
-      lastUpOk = false;
+      lastUpOk = false; upErr = answered ? e.message : '';   // 서버가 답했으면 와이파이 문제가 아니다
       actNetFail();
       log('전송 실패: ' + e.message);
       if (manual) toast('전송 실패: ' + e.message, 'wn');
@@ -677,7 +723,8 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
 
   // ── 화면 ──
   let renderPending = false;
-  function scheduleRender() { if (!renderPending) { renderPending = true; requestAnimationFrame(() => { renderPending = false; render(); }); } }
+  // 신호마다 다시 그리면 누르는 도중 버튼이 바뀌어 클릭이 사라진다 → 1초에 한 번만
+  function scheduleRender() { if (!renderPending) { renderPending = true; setTimeout(() => { renderPending = false; render(); }, 1000); } }
   function ago(ts) {
     if (!ts) return '-';
     const s = Math.round((Date.now() - ts) / 1000);
@@ -689,39 +736,42 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     const box = $('sensors');
     const lab = (id) => meta.labels[id] || '', lc = (id) => meta.locations[id] || '';
     // 위치 → 이름 순으로 정렬(위치 없는 센서는 뒤로)
-    // 지금 잡힌 센서 + 전에 잡혔는데 지금 안 보이는 센서('찾는 중')
     const filt = (id) => !cfg.only || cfg.only.split(',').some(s => s.trim() && id.toLowerCase().includes(s.trim().toLowerCase()));
-    const missing = [...seen].filter(id => !latest.has(id) && filt(id)).map(id => ({ id, missing: true }));
-    const list = [...latest.values(), ...missing].sort((a, b) =>
+    const isLive = (r) => r.ts && Date.now() - r.ts < 120000;
+    const all = [...new Set([...latest.keys(), ...seen])].filter(id => filt(id) && mine(id)).map(id => latest.get(id) || { id }).sort((a, b) =>
       (lc(a.id) ? 0 : 1) - (lc(b.id) ? 0 : 1) || lc(a.id).localeCompare(lc(b.id), 'ko') || (lab(a.id) || a.id).localeCompare(lab(b.id) || b.id, 'ko'));
-    if (!list.length) return;
-    box.innerHTML = list.map(r => {
-      if (r.missing) return `<div class="sensor missing">
-        <button class="edit" data-id="${esc(r.id)}" title="이름·위치 바꾸기">✎</button>
-        <div class="name">${esc(lab(r.id) || r.id)}</div>
-        <div class="id">${lc(r.id) ? `<span class="loc">${esc(lc(r.id))}</span> · ` : ''}${esc(r.id)}</div>
-        <div class="vals"><div><span class="big">찾는 중…</span></div></div>
-        <div class="meta">이 태블릿에서 전에 잡혔던 센서입니다. 아직 신호가 없습니다.</div>
-      </div>`;
-      const stale = !r.ts || Date.now() - r.ts > 120000;
-      return `<div class="sensor">
-        <button class="edit" data-id="${esc(r.id)}" title="이름·위치 바꾸기">✎</button>
-        <div class="name">${esc(lab(r.id) || r.id)} ${stale ? '<span class="wn">· 신호 없음</span>' : ''}</div>
-        <div class="id">${lc(r.id) ? `<span class="loc">${esc(lc(r.id))}</span> · ` : ''}${lab(r.id) ? esc(r.id) + ' · ' : ''}${esc(r.name || '')}${r.model ? ' · ' + r.model : ''}</div>
-        <div class="vals">
-          <div><span class="big">${r.hum != null ? r.hum.toFixed(1) : '–'}</span><span class="unit">%RH</span></div>
-          <div><span class="big">${r.temp != null ? r.temp.toFixed(1) : '–'}</span><span class="unit">°C</span></div>
-        </div>
-        <div class="meta">배터리 ${r.batt ?? '–'}% · 신호 ${r.rssi ?? '–'} dBm · ${ago(r.ts)}</div>
-        ${r.bad ? '<div class="meta er">마지막 신호를 해석하지 못했습니다 — 원시 신호를 확인해 주세요</div>' : ''}
-        ${showRaw ? `<div class="raw">${esc(r.raw || '')}</div>` : ''}
-      </div>`;
-    }).join('');
-    box.querySelectorAll('.edit').forEach(b => b.onclick = () => openEdit(b.dataset.id));
+    if (!latest.size && !seen.size) return;
+    const nm = (r) => `<div class="n">${esc(lab(r.id) || r.id)}<small>${esc(r.id)}</small></div>`;
+    const ed = (r) => `<button class="edit" data-id="${esc(r.id)}" title="이름·위치 바꾸기" aria-label="${esc(lab(r.id) || r.id)} 이름·위치 바꾸기">✎</button>`;
+    const extra = (r) => (r.bad ? '<div class="raw er">마지막 신호를 해석하지 못했습니다 — 원시 신호를 확인해 주세요</div>' : '') + (showRaw && r.raw ? `<div class="raw">${esc(r.raw)}</div>` : '');
+    let room = null;
+    const live = all.filter(isLive), miss = all.filter(r => !isLive(r));
+    box.innerHTML = live.map(r => {
+      const g = lc(r.id) || '위치 없음', head = g === room ? '' : `<h2>${esc(g)}</h2>`;
+      room = g;
+      return `${head}<div class="srow">${nm(r)}
+        <div class="v">${r.temp.toFixed(1)}<span>°C</span></div><div class="v">${r.hum.toFixed(1)}<span>%</span></div>
+        <div class="m">배터리 ${r.batt ?? '–'}%<br>${ago(r.ts)} · ${r.rssi ?? '–'} dBm</div>${ed(r)}${extra(r)}</div>`;
+    }).join('') || '<div class="empty">지금 신호가 잡히는 센서가 없습니다.</div>';
+    $('missBox').style.display = miss.length ? '' : 'none';
+    $('missN').textContent = `신호 없는 센서 ${miss.length}대`;
+    $('missList').innerHTML = miss.map(r => `<div class="srow off">${nm(r)}<div class="m">${r.ts ? `마지막 신호 ${ago(r.ts)}` : '아직 신호 없음'}</div>${ed(r)}${extra(r)}</div>`).join('');
+    for (const el of [box, $('missList')]) el.querySelectorAll('.edit').forEach(b => b.onclick = () => openEdit(b.dataset.id));
   }
 
   // ── 센서 이름·위치: 대시보드와 같은 값을 공유 ──
   let meta = Object.assign({ labels: {}, locations: {} }, LS.get('gv_meta', {}));
+  // 이 태블릿의 방. 고른 적이 없으면 수집기 이름(예: DDS_1실)을 방 이름으로 본다. 화면 표시에만 쓰고 기록은 거르지 않는다
+  const rooms = () => [...new Set(Object.values(meta.locations))].filter(Boolean).sort();
+  const myRoom = () => { const r = cfg.room ?? cfg.collector; return rooms().includes(r) ? r : ''; };   // 방 이름이 바뀌어 맞는 방이 없으면 모두 보여 준다
+  const mine = (id) => !myRoom() || !meta.locations[id] || meta.locations[id] === myRoom();
+  let roomHtml = '';
+  function fillRooms() {
+    $('roomName').textContent = myRoom() ? ' · ' + myRoom() : '';
+    const h = '<option value="">모든 방</option>' + rooms().map(r => `<option value="${esc(r)}">${esc(r)}</option>`).join('');
+    if (h === roomHtml) return;                  // 고르는 도중에 목록이 초기화되지 않게
+    roomHtml = h; $('cfgRoom').innerHTML = h; $('cfgRoom').value = myRoom();
+  }
   async function fetchMeta() {
     if (!cfg.url || !cfg.token) return;
     try {
@@ -729,7 +779,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
       const j = await res.json();
       if (!j.ok) throw new Error(j.error || '응답 오류');
       meta = { labels: j.labels || {}, locations: j.locations || {} };
-      LS.set('gv_meta', meta);
+      LS.set('gv_meta', meta); fillRooms();
       render();
     } catch (e) { log('센서 이름 불러오기 실패: ' + e.message); }
   }
@@ -756,7 +806,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     const el = $('wx');
     if (!wx) { el.style.display = 'none'; return; }
     el.style.display = '';
-    if (!wx.ok) { el.innerHTML = `<span class="sub">바깥 날씨를 불러오지 못했습니다${wx.error ? ' (' + esc(wx.error) + ')' : ''} — 수집에는 영향이 없습니다</span>`; $('svWx').textContent = ''; return; }
+    if (!wx.ok) { el.innerHTML = `<span class="sub">바깥 날씨를 불러오지 못했습니다${wx.error ? ' (' + esc(wx.error) + ')' : ''} — 수집에는 영향이 없습니다</span>`; $('svWx').textContent = ''; $('wxSum').textContent = ''; return; }
     const { f1, f0 } = wxParts(wx);
     const parts = [
       `<span class="ic" aria-hidden="true">${wx.icon}</span><b style="color:var(--ink)">${esc(wx.desc)}</b>`,
@@ -769,6 +819,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     if (wx.rain) parts.push(`<span><span class="k">강수</span>${wx.rain} mm</span>`);
     parts.push(`<span class="src">바깥 · ${esc(wx.loc.name)} · ${esc((wx.obsTime || '').slice(11, 16))} 기준 · ${wx.source === '기상청' ? '기상청' : 'Open-Meteo.com'}</span>`);
     el.innerHTML = parts.join('');
+    $('wxSum').textContent = `${f1(wx.temp)}°C · ${f0(wx.hum)}%`;
     $('svWx').textContent = `바깥 ${wx.icon} ${f1(wx.temp)}°C · ${f0(wx.hum)}%`;
     if (!$('wxName').value && wx.loc) $('wxName').placeholder = `현재: ${wx.loc.name}`;
   }
@@ -817,7 +868,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
       const j = await res.json();
       if (!j.ok) throw new Error(j.error === 'unauthorized' ? '비밀 문자열 불일치' : (j.error || '알 수 없는 오류'));
       meta = { labels: j.labels || {}, locations: j.locations || {} };
-      LS.set('gv_meta', meta);
+      LS.set('gv_meta', meta); fillRooms();
       log(`${editId} 이름·위치 저장됨`);
       $('dlgEdit').close(); render();
     } catch (e) { $('edMsg').textContent = '저장 실패: ' + e.message; }
@@ -829,23 +880,36 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     const on = !!(scan && scan.active);
     $('btnScan').textContent = on ? '수집 중지' : '수집 시작';
     $('btnScan').className = on ? 'stop' : 'primary';
+    const slot = $(on ? 'stopSlot' : 'heroBtns');
+    if (!slot.contains($('btnScan'))) slot.append($('btnScan'));   // 수집 중에는 실수로 누르지 않게 설정 안으로 옮긴다
     updateStatus();
   }
   function updateStatus() {
     const on = !!(scan && scan.active);
-    const quiet = on && lastAdvTs && Date.now() - lastAdvTs > 120000;
-    $('stScan').innerHTML = !on ? '<span class="er">중지됨</span>' : quiet ? '<span class="wn">신호 끊김</span>' : '<span class="ok">수신 중</span>';
-    $('stUp').innerHTML = lastUpOk === null ? '-' : lastUpOk ? '<span class="ok">정상</span>' : '<span class="er">실패</span>';
     $('stQueue').textContent = `${queue.length.toLocaleString()}건`;
     $('stLast').textContent = ago(lastUpTs);
     // 센서 수: 최근 2분 안에 값이 들어온 센서 / 이 태블릿이 알고 있는 센서
     const filt = (id) => !cfg.only || cfg.only.split(',').some(s => s.trim() && id.toLowerCase().includes(s.trim().toLowerCase()));
-    const known = new Set([...seen, ...latest.keys()].filter(filt));
-    const live = [...latest.values()].filter(r => r.ts && Date.now() - r.ts < 120000).length;
+    const known = new Set([...seen, ...latest.keys()].filter(id => filt(id) && mine(id)));
+    const fresh = [...latest.values()].filter(r => r.ts && Date.now() - r.ts < 120000);
+    const live = fresh.filter(r => mine(r.id)).length, other = fresh.length - live;
+    $('stOther').style.display = on && other ? '' : 'none';
+    $('stOther').textContent = `다른 방 센서 ${other}대도 잡혀 예비로 기록하고 있습니다.`;
+    // 맨 위 한 줄: 수집과 전송이 지금 정상인지, 아니면 무엇을 해야 하는지
+    const since = Date.now() - scanStartTs, miss = known.size - live;
+    const late = Date.now() - (lastUpTs || bootTs) > 180000;   // 30초마다 보내므로 3분 동안 성공이 없으면 이상
+    const rx = !on ? ['er', '수집 멈춤', '"수집 시작"을 눌러 주세요.'] : live ? ['ok', '수집 중', miss > 0 && since > 60000 ? `센서 ${miss}대는 신호가 없습니다. 목록을 확인해 주세요.` : '']
+      : since > 120000 ? ['wn', '센서 신호 없음', '센서 배터리와 거리를 확인해 주세요.'] : ['wn', '센서 찾는 중', ''];
+    const up = !cfg.url || !cfg.token ? ['wn', '전송 안 함', '설정에 주소와 비밀 문자열을 넣어 주세요.']
+      : lastUpOk === false ? ['wn', '전송 실패', `기록은 태블릿에 보관 중입니다. ${upErr ? `서버 오류: ${upErr}` : '와이파이를 확인해 주세요.'}`]
+      : late ? ['wn', '전송 확인 안 됨', '설정에서 "전송 테스트"를 눌러 주세요.'] : ['ok', lastUpOk ? '전송 정상' : '전송 확인 중', ''];
+    $('hero').className = 'hero ' + (rx[0] !== 'ok' ? rx[0] : up[0]);
+    for (const [id, x] of [['stScan', rx], ['stUp', up]]) { $(id).className = x[0]; $(id).textContent = x[1]; }
+    $('stDo').textContent = [rx[2], up[2]].filter(Boolean).join(' ');
     for (const [k, t] of pendingIds) if (Date.now() - t > 60000) pendingIds.delete(k);
     const pend = pendingIds.size;
     $('stSensors').innerHTML = !known.size && !pend ? '-'
-      : `<span class="${live < known.size ? 'wn' : 'ok'}">${live} / ${known.size}대</span>${pend ? ` <span class="wn" style="font-size:12px">+ 이름 확인 중 ${pend}</span>` : ''}`;
+      : `<span class="${live < known.size ? 'wn' : 'ok'}">${live} / ${known.size}대</span>${pend ? ` <span class="wn">+ 이름 확인 중 ${pend}</span>` : ''}`;
     // 시작 후 1분이 지났는데도 안 잡히는 센서가 있으면 안내
     const missing = [...known].filter(id => { const r = latest.get(id); return !r || !r.ts || Date.now() - r.ts > 120000; });
     const tip = $('missTip');
@@ -861,7 +925,7 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     } else tip.style.display = 'none';
     if (knownDirty) { knownDirty = false; LS.set('gv_known', Object.fromEntries(nameById)); }
   }
-  setInterval(() => { updateStatus(); render(); }, 5000);
+  setInterval(() => { updateScanUi(); render(); }, 5000);   // 수집이 저절로 꺼져도 '수집 시작' 버튼이 위로 올라오게
 
   // ── 화면 보호 ──
   // 같은 화면이 오래 떠 있지 않도록, 손대지 않은 지 cfg.saverMin분이 지나면 검은 화면으로 바꾸고
@@ -888,11 +952,11 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
     const d = new Date(), p = (n) => String(n).padStart(2, '0');
     $('svTime').textContent = `${p(d.getHours())}:${p(d.getMinutes())}`;
     const on = !!(scan && scan.active);
-    const quiet = on && lastAdvTs && Date.now() - lastAdvTs > 120000;
-    const fresh = [...latest.values()].filter(r => r.ts && Date.now() - r.ts < 120000).length;
+    const fresh = [...latest.values()].filter(r => mine(r.id) && r.ts && Date.now() - r.ts < 120000).length;
+    const quiet = on && !fresh;
     let cls = '', txt;
     if (!on) { cls = 'er'; txt = want ? '수집 멈춤 — 화면을 누르면 다시 시작' : '수집 중지됨 — 화면을 누른 뒤 "수집 시작"을 눌러 주세요'; }
-    else if (quiet) { cls = 'wn'; txt = '센서 신호 끊김'; }
+    else if (quiet) { cls = 'wn'; txt = Date.now() - scanStartTs > 120000 ? '센서 신호 없음' : '센서 찾는 중'; }
     else if (lastUpOk === false) { cls = 'wn'; txt = `시트 전송 실패 · 대기 ${queue.length.toLocaleString()}건`; }
     else txt = `수신 중 · 센서 ${fresh}대${queue.length ? ` · 대기 ${queue.length.toLocaleString()}건` : ''}`;
     $('svStat').className = 'sv-stat ' + cls;
@@ -909,7 +973,8 @@ if (typeof module !== 'undefined') module.exports = { decodeGovee };
   if (want) setTimeout(() => { lostMarked = true; tryRevive(false); }, 1500);   // 수집 중이던 페이지가 새로 열렸으면 바로 다시 켜기
   actTick();
   restartRecorder();
-  updateScanUi();
+  $('missBox').open = innerWidth >= 1000 && innerWidth > innerHeight;   // 가로 화면은 자리가 있어 펼쳐 둔다
+  updateScanUi(); fillRooms();
   fetchMeta();
   renderWeather(); fetchWeather();
   if (queue.length) log(`이전에 전송하지 못한 ${queue.length}건이 남아 있어 이어서 보냅니다`);
